@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens</title>
+  <style>
+    :root {
+      --ink: #202636;
+      --muted: #6b7280;
+      --paper: #f7f7f4;
+      --surface: rgba(255, 255, 255, 0.88);
+      --line: rgba(15, 23, 42, 0.08);
+      --sage: #4f8f79;
+      --amber: #bc874f;
+      --coral: #c1635e;
+      --blue: #2563eb;
+      --font: Inter, Roboto, "Segoe UI", system-ui, sans-serif;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      min-height: 620px;
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(101, 163, 126, 0.15), transparent 42%),
+        radial-gradient(circle at top right, rgba(248, 185, 129, 0.18), transparent 30%),
+        linear-gradient(180deg, #fbfbf8 0%, #f4f1eb 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .hero,
+    .panel,
+    .settings-card,
+    .sentence-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .row,
+    .hero-head,
+    .hero-meta,
+    .controls,
+    .mini-stats,
+    .sentence-head,
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 3px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .platform-pill,
+    .risk-pill,
+    .tiny-pill {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .platform-pill {
+      background: rgba(37, 99, 235, 0.08);
+      color: #2458b8;
+    }
+
+    .score-block {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .score-ring {
+      width: 92px;
+      height: 92px;
+      position: relative;
+    }
+
+    .score-ring svg {
+      width: 92px;
+      height: 92px;
+      transform: rotate(-90deg);
+    }
+
+    .score-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-pct {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 6px;
+    }
+
+    .hero-copy h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .mini-stats {
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(248, 250, 252, 0.96);
+      min-width: 108px;
+    }
+
+    .stat-chip strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .stat-chip span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .panel-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .controls {
+      flex-wrap: wrap;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #5a8f7b, #84b29a);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: rgba(37, 99, 235, 0.08);
+      color: #2458b8;
+    }
+
+    .status-line {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sentence-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sentence-card {
+      padding: 14px;
+    }
+
+    .sentence-score {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .sentence-text {
+      margin: 10px 0 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .sentence-expl {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tiny-pill {
+      background: rgba(248, 250, 252, 0.96);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    details {
+      margin-top: 6px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .source-item {
+      display: grid;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.96);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .source-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .settings-card {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .setting-copy {
+      display: grid;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .setting-copy strong {
+      font-size: 13px;
+    }
+
+    .setting-copy span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .toggle {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.3);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: white;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 160ms ease;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    .toggle.active {
+      background: rgba(79, 143, 121, 0.8);
+    }
+
+    .toggle.active::after {
+      transform: translateX(18px);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="range"] {
+      width: 100%;
+    }
+
+    .field input[type="text"] {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-head">
+        <div class="brand">
+          <div class="kicker">AI Hallucination Detector</div>
+          <div class="title">TruthLens</div>
+        </div>
+        <span class="platform-pill" id="platform-badge">Unknown</span>
+      </div>
+
+      <div class="score-block">
+        <div class="score-ring">
+          <svg viewBox="0 0 36 36">
+            <path d="M18 2.5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="3.8"></path>
+            <path id="score-ring" d="M18 2.5a15.5 15.5 0 1 1 0 31a15.5 15.5 0 1 1 0-31" fill="none" stroke="#4f8f79" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="0,100"></path>
+          </svg>
+          <div class="score-center">
+            <div class="score-pct" id="score-pct">--</div>
+            <div class="score-label">reliability</div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <h2 id="score-title">Waiting for analysis</h2>
+          <p id="score-sub">Open ChatGPT, Claude, or Gemini and let the assistant finish streaming a response.</p>
+          <div class="risk-pill" id="risk-pill">No result yet</div>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="stat-chip">
+          <strong id="flagged-count">0</strong>
+          <span>Flagged sentences</span>
+        </div>
+        <div class="stat-chip">
+          <strong id="sentence-count">0</strong>
+          <span>Sentences analyzed</span>
+        </div>
+        <div class="stat-chip">
+          <strong id="backend-state">Offline</strong>
+          <span>Backend status</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Live controls</h3>
+        <p>Re-check the response, toggle detection, and copy the verified version only.</p>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="btn-recheck">Re-check</button>
+        <button class="btn btn-secondary" id="btn-toggle-detection">Detection on</button>
+        <button class="btn btn-secondary" id="btn-toggle-highlights">Highlights on</button>
+        <button class="btn btn-ghost" id="btn-copy-verified">Copy verified text only</button>
+      </div>
+      <div class="status-line" id="status-line">Waiting for analysis results…</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Sentence review</h3>
+        <p>Every sentence shows confidence, explanation, evidence, and inconsistency checks.</p>
+      </div>
+      <div class="sentence-list" id="sentence-list">
+        <div class="empty">No analysis yet. Once a response is analyzed, the detailed sentence review will appear here.</div>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <div class="panel-head">
+        <h3>Detection settings</h3>
+        <p>Tune thresholds and source coverage for stricter or more forgiving verification.</p>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>Enable multi-source verification</strong>
+          <span>Cross-check claims with Wikipedia and DuckDuckGo, plus News API when enabled.</span>
+        </div>
+        <div class="toggle" data-toggle="multiSource"><input type="checkbox" id="toggle-multi"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>Include News API when configured</strong>
+          <span>Helpful for recent claims when a `NEWS_API_KEY` is available in the backend environment.</span>
+        </div>
+        <div class="toggle" data-toggle="includeNews"><input type="checkbox" id="toggle-news"></div>
+      </div>
+
+      <div class="field">
+        <label for="backend-url">Backend URL</label>
+        <input id="backend-url" type="text" value="http://localhost:3001">
+      </div>
+
+      <div class="field">
+        <label for="low-threshold">Low confidence threshold</label>
+        <input id="low-threshold" type="range" min="0.2" max="0.7" step="0.01" value="0.45">
+        <div class="range-values"><span>More permissive</span><strong id="low-value">0.45</strong><span>More strict</span></div>
+      </div>
+
+      <div class="field">
+        <label for="high-threshold">High confidence threshold</label>
+        <input id="high-threshold" type="range" min="0.55" max="0.95" step="0.01" value="0.72">
+        <div class="range-values"><span>More permissive</span><strong id="high-value">0.72</strong><span>More strict</span></div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save-settings">Save settings</button>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

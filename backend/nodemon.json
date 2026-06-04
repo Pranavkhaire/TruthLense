@@ -1,0 +1,8 @@
+{
+  "legacyWatch": true,
+  "watch": [
+    "server.js",
+    "routes"
+  ],
+  "ext": "js,json"
+}
